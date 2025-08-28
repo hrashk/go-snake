@@ -1,9 +1,6 @@
 package main
 
-import "math/rand"
-
 const SnakeSymbol = 0x2588
-const AppleSymbol = 0x25CF
 
 type Point struct {
 	x, y int
@@ -13,11 +10,6 @@ type Snake struct {
 	parts          []Point
 	speedX, speedY int
 	symbol         rune
-}
-
-type Apple struct {
-	Point
-	symbol rune
 }
 
 func newSnake() *Snake {
@@ -131,20 +123,4 @@ func (s *Snake) turnUp() {
 		s.speedX = 0
 		s.speedY = -1
 	}
-}
-
-func newApple() *Apple {
-	return &Apple{
-		Point:  Point{5, 7},
-		symbol: AppleSymbol,
-	}
-}
-
-func (a *Apple) draw(screen Screen, offset Point) {
-	screen.drawFilledRect(offset.x+a.x, offset.y+a.y, 1, 1, a.symbol)
-}
-
-func (a *Apple) jump() {
-	a.x = rand.Intn(GameFrameWidth - 2)
-	a.y = rand.Intn(GameFrameHeight - 2)
 }
