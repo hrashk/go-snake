@@ -40,6 +40,34 @@ func (s *Snake) updateState() {
 	s.parts = s.parts[1:] // delete tail
 }
 
+func (s *Snake) moveRight() {
+	if s.speedX != -1 {
+		s.speedX = 1
+		s.speedY = 0
+	}
+}
+
+func (s *Snake) moveLeft() {
+	if s.speedX != 1 {
+		s.speedX = -1
+		s.speedY = 0
+	}
+}
+
+func (s *Snake) moveDown() {
+	if s.speedY != -1 {
+		s.speedX = 0
+		s.speedY = 1
+	}
+}
+
+func (s *Snake) moveUp() {
+	if s.speedY != 1 {
+		s.speedX = 0
+		s.speedY = -1
+	}
+}
+
 func newApple() *Apple {
 	return &Apple{
 		Point:  Point{5, 7},
