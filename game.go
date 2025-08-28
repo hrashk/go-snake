@@ -75,7 +75,8 @@ func (g *Game) handleUserInput(event tcell.Event, quit chan struct{}) {
 }
 
 func (g *Game) updateState() {
-	g.snake.updateState()
+	var eats bool = g.snake.eatsApple(g.apple.Point)
+	g.snake.move(eats)
 }
 
 func (g *Game) isOver() bool {
