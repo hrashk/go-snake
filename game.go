@@ -22,10 +22,6 @@ func newGame() *Game {
 }
 
 func (g *Game) draw() {
-	if g.isPaused {
-		return
-	}
-
 	g.screen.Clear()
 
 	fo := g.frameOffset()
@@ -70,6 +66,8 @@ func (g *Game) handleUserInput(event tcell.Event, quit chan struct{}) {
 			g.snake.turnLeft()
 		} else if ev.Rune() == 'd' {
 			g.snake.turnRight()
+		} else if ev.Rune() == ' ' {
+			g.isPaused = !g.isPaused
 		}
 	}
 }

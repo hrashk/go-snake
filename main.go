@@ -16,7 +16,9 @@ func main() {
 	go g.screen.ChannelEvents(ch, quit)
 
 	for {
-		g.draw()
+		if !g.isPaused {
+			g.draw()
+		}
 
 		select {
 		case <-t.C:
