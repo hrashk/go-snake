@@ -79,7 +79,7 @@ func (g *Game) updateState() {
 		g.apple.jump()
 	}
 
-	if g.snake.hitFrameWall() {
+	if g.snake.hitFrameWall() || g.snake.ateItself() {
 		g.snake.reverse()
 		g.isOver = g.snake.isDead()
 	}

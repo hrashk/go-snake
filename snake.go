@@ -39,8 +39,12 @@ func (s *Snake) eatsApple(apple Point) bool {
 	return s.newHead() == apple
 }
 
+func (s *Snake) head() Point {
+	return s.parts[len(s.parts)-1]
+}
+
 func (s *Snake) newHead() Point {
-	head := s.parts[len(s.parts)-1]
+	head := s.head()
 	return Point{head.x + s.speedX, head.y + s.speedY}
 }
 
@@ -57,16 +61,24 @@ func (s *Snake) cutTail() {
 }
 
 func (s *Snake) contains(apple Point) bool {
-	for _, p := range s.parts {
-		if p == apple {
-			return true
+	return contains(s.parts, apple)
+}
+
+func contains(points []Point, point Point) bool {
+	return indexOf(points, point) >= 0
+}
+
+func indexOf(points []Point, point Point) int {
+	for i, p := range points {
+		if p == point {
+			return i
 		}
 	}
-	return false
+	return -1
 }
 
 func (s *Snake) hitFrameWall() bool {
-	head := s.parts[len(s.parts)-1]
+	head := s.head()
 
 	return head.x < 0 || head.y < 0 || head.x >= GameFrameWidth-2 || head.y >= GameFrameHeight-2
 }
@@ -86,6 +98,11 @@ func reversePoints(points []Point) {
 	for i, j := 0, len(points)-1; i < j; i, j = i+1, j-1 {
 		points[i], points[j] = points[j], points[i]
 	}
+}
+
+func (s *Snake) ateItself() bool {
+	head := s.head()
+	return indexOf(s.parts, head) < len(s.parts)-1
 }
 
 func (s *Snake) turnRight() {
