@@ -67,6 +67,7 @@ func (g *Game) handleUserInput(event tcell.Event, quit chan struct{}) {
 }
 
 func (g *Game) updateState() {
+	g.snake.updateState()
 }
 
 func (g *Game) isOver() bool {

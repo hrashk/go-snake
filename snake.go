@@ -33,6 +33,13 @@ func (s *Snake) draw(screen Screen, offset Point) {
 	}
 }
 
+func (s *Snake) updateState() {
+	head := s.parts[len(s.parts)-1]
+	newHead := Point{head.x + s.speedX, head.y + s.speedY}
+	s.parts = append(s.parts, newHead)
+	s.parts = s.parts[1:] // delete tail
+}
+
 func newApple() *Apple {
 	return &Apple{
 		Point:  Point{5, 7},
