@@ -43,8 +43,7 @@ func (s *Snake) newHead() Point {
 }
 
 func (s *Snake) move(eatsApple bool) {
-	head := s.parts[len(s.parts)-1]
-	newHead := Point{head.x + s.speedX, head.y + s.speedY}
+	newHead := s.newHead()
 	s.parts = append(s.parts, newHead)
 
 	if !eatsApple {
