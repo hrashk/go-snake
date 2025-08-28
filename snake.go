@@ -1,5 +1,7 @@
 package main
 
+import "math/rand"
+
 const SnakeSymbol = 0x2588
 const AppleSymbol = 0x25CF
 
@@ -43,12 +45,20 @@ func (s *Snake) newHead() Point {
 }
 
 func (s *Snake) move(eatsApple bool) {
-	newHead := s.newHead()
-	s.parts = append(s.parts, newHead)
+	s.parts = append(s.parts, s.newHead())
 
 	if !eatsApple {
 		s.parts = s.parts[1:] // delete tail
 	}
+}
+
+func (s *Snake) contains(apple Point) bool {
+	for _, p := range s.parts {
+		if p == apple {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Snake) turnRight() {
@@ -88,4 +98,9 @@ func newApple() *Apple {
 
 func (a *Apple) draw(screen Screen, offset Point) {
 	screen.drawFilledRect(offset.x+a.x, offset.y+a.y, 1, 1, a.symbol)
+}
+
+func (a *Apple) jump() {
+	a.x = rand.Intn(GameFrameWidth)
+	a.y = rand.Intn(GameFrameHeight)
 }
