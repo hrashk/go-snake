@@ -31,7 +31,7 @@ func (g *Game) draw() {
 	g.apple.draw(g.screen, fo)
 
 	if g.isOver {
-		g.showWinner()
+		g.showGameOver()
 	}
 	g.screen.Show()
 }
@@ -46,7 +46,7 @@ func (g *Game) frameOffset() Point {
 	return Point{w/2 - GameFrameWidth/2, h/2 - GameFrameHeight/2}
 }
 
-func (g *Game) showWinner() {
+func (g *Game) showGameOver() {
 	w, h := g.screen.Size()
 	g.screen.printString(w/2-7, h/2, "GAME OVER!!!")
 	g.screen.printString(w/2-7, h/2+1, "YOU LOOSE!!")
@@ -80,7 +80,7 @@ func (g *Game) updateState() {
 	}
 
 	if g.snake.hitFrameWall() || g.snake.ateItself() {
-		g.snake.reverse()
+		g.snake.bounce()
 		g.isOver = g.snake.isDead()
 	}
 }

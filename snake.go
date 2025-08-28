@@ -79,7 +79,7 @@ func (s *Snake) isDead() bool {
 	return len(s.parts) == 0
 }
 
-func (s *Snake) reverse() {
+func (s *Snake) bounce() {
 	reversePoints(s.parts)
 	s.cutTail()
 	s.speedX = -s.speedX
