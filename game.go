@@ -13,10 +13,11 @@ type Game struct {
 	snake    *Snake
 	apple    *Apple
 	isPaused bool
+	isOver   bool
 }
 
 func newGame() *Game {
-	g := &Game{newScreen(), newSnake(), newApple(), false}
+	g := &Game{newScreen(), newSnake(), newApple(), false, false}
 
 	return g
 }
@@ -29,7 +30,7 @@ func (g *Game) draw() {
 	g.snake.draw(g.screen, fo)
 	g.apple.draw(g.screen, fo)
 
-	if g.isOver() {
+	if g.isOver {
 		g.showWinner()
 	}
 	g.screen.Show()
@@ -46,11 +47,9 @@ func (g *Game) frameOffset() Point {
 }
 
 func (g *Game) showWinner() {
-	var winner = "Player 1"
-
 	w, h := g.screen.Size()
 	g.screen.printString(w/2-7, h/2, "GAME OVER!!!")
-	g.screen.printString(w/2-7, h/2+1, winner+" WINS!")
+	g.screen.printString(w/2-7, h/2+1, "YOU LOOSE!!")
 }
 
 func (g *Game) handleUserInput(event tcell.Event, quit chan struct{}) {
@@ -79,8 +78,9 @@ func (g *Game) updateState() {
 	for g.snake.contains(g.apple.Point) {
 		g.apple.jump()
 	}
-}
 
-func (g *Game) isOver() bool {
-	return false
+	if g.snake.hitFrameWall() {
+		g.snake.reverse()
+		g.isOver = g.snake.isDead()
+	}
 }

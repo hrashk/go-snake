@@ -22,7 +22,7 @@ func main() {
 
 		select {
 		case <-t.C:
-			if !g.isOver() && !g.isPaused {
+			if !g.isOver && !g.isPaused {
 				g.updateState()
 			}
 		case event := <-ch:
