@@ -52,28 +52,28 @@ func (s *Snake) move(eatsApple bool) {
 	}
 }
 
-func (s *Snake) moveRight() {
+func (s *Snake) turnRight() {
 	if s.speedX != -1 {
 		s.speedX = 1
 		s.speedY = 0
 	}
 }
 
-func (s *Snake) moveLeft() {
+func (s *Snake) turnLeft() {
 	if s.speedX != 1 {
 		s.speedX = -1
 		s.speedY = 0
 	}
 }
 
-func (s *Snake) moveDown() {
+func (s *Snake) turnDown() {
 	if s.speedY != -1 {
 		s.speedX = 0
 		s.speedY = 1
 	}
 }
 
-func (s *Snake) moveUp() {
+func (s *Snake) turnUp() {
 	if s.speedY != 1 {
 		s.speedX = 0
 		s.speedY = -1

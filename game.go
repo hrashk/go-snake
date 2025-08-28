@@ -63,13 +63,13 @@ func (g *Game) handleUserInput(event tcell.Event, quit chan struct{}) {
 		if ev.Rune() == 'q' {
 			close(quit)
 		} else if ev.Rune() == 'w' {
-			g.snake.moveUp()
+			g.snake.turnUp()
 		} else if ev.Rune() == 's' {
-			g.snake.moveDown()
+			g.snake.turnDown()
 		} else if ev.Rune() == 'a' {
-			g.snake.moveLeft()
+			g.snake.turnLeft()
 		} else if ev.Rune() == 'd' {
-			g.snake.moveRight()
+			g.snake.turnRight()
 		}
 	}
 }
