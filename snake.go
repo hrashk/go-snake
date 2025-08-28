@@ -27,9 +27,9 @@ func newSnake() *Snake {
 	}
 }
 
-func (s *Snake) draw(screen Screen, offsetX, offsetY int) {
+func (s *Snake) draw(screen Screen, offset Point) {
 	for _, p := range s.parts {
-		screen.drawFilledRect(offsetX+p.x, offsetY+p.y, 1, 1, s.symbol)
+		screen.drawFilledRect(offset.x+p.x, offset.y+p.y, 1, 1, s.symbol)
 	}
 }
 
@@ -40,6 +40,6 @@ func newApple() *Apple {
 	}
 }
 
-func (a *Apple) draw(screen Screen, offsetX, offsetY int) {
-	screen.drawFilledRect(offsetX+a.x, offsetY+a.y, 1, 1, a.symbol)
+func (a *Apple) draw(screen Screen, offset Point) {
+	screen.drawFilledRect(offset.x+a.x, offset.y+a.y, 1, 1, a.symbol)
 }

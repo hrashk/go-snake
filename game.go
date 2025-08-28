@@ -28,10 +28,10 @@ func (g *Game) draw() {
 
 	g.screen.Clear()
 
-	fx, fy := g.frameOffset()
-	g.drawFrame(fx, fy)
-	g.snake.draw(g.screen, fx, fy)
-	g.apple.draw(g.screen, fx, fy)
+	fo := g.frameOffset()
+	g.drawFrame(fo)
+	g.snake.draw(g.screen, fo)
+	g.apple.draw(g.screen, fo)
 
 	if g.isOver() {
 		g.showWinner()
@@ -39,14 +39,14 @@ func (g *Game) draw() {
 	g.screen.Show()
 }
 
-func (g *Game) drawFrame(offsetX, offsetY int) {
-	g.screen.drawRect(offsetX-1, offsetY-1,
+func (g *Game) drawFrame(offset Point) {
+	g.screen.drawRect(offset.x-1, offset.y-1,
 		GameFrameWidth, GameFrameHeight, GameFrameSymbol)
 }
 
-func (g *Game) frameOffset() (int, int) {
+func (g *Game) frameOffset() Point {
 	w, h := g.screen.Size()
-	return w/2 - GameFrameWidth/2, h/2 - GameFrameHeight/2
+	return Point{w/2 - GameFrameWidth/2, h/2 - GameFrameHeight/2}
 }
 
 func (g *Game) showWinner() {
