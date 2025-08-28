@@ -9,7 +9,7 @@ import (
 func main() {
 	g := newGame()
 
-	t := time.NewTicker(75 * time.Millisecond)
+	t := time.NewTicker(100 * time.Millisecond)
 	quit := make(chan struct{})
 	ch := make(chan tcell.Event, 10)
 
